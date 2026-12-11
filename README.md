@@ -1,16 +1,55 @@
-# React + Vite
+# React IA Test
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A small React application that demonstrates state updates with `useState`.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Starts the counter at `100`.
+- Adds `5` each time the **Sumar 5** button is clicked.
+- Centers the current value on the screen.
+- Uses a vertical red-to-light-yellow background.
+- Displays the counter in bold yellow text at `40px`.
+- Styles the button with a light-blue background, purple text, rounded corners,
+  and increased padding.
+- Includes automated tests for the initial value, button accessibility, and
+  repeated increments.
 
-## React Compiler
+## Dependencies
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Runtime
 
-## Expanding the Oxlint configuration
+- React `^19.3.1`
+- React DOM `^19.3.1`
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+### Development
+
+- Vite `^8.4.0`
+- `@vitejs/plugin-react` `^6.3.0`
+- Vitest `^5.1.2`
+- jsdom `^31.2.0`
+- Testing Library (`react`, `user-event`, and `jest-dom`)
+- Oxlint `^1.94.0`
+
+## Installation
+
+Requirements:
+
+- Node.js 20 or newer
+- npm
+
+```bash
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite to view the application.
+
+## Available Commands
+
+```bash
+npm run dev     # Start the development server
+npm test        # Run the test suite
+npm run lint    # Run lint checks
+npm run build   # Create a production build
+npm run preview # Preview the production build
+```
