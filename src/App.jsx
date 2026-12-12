@@ -10,8 +10,9 @@ function App() {
       <button
         type="button"
         className="counter"
-        onClick={() => setCount((currentValue) => currentValue + 5)}
-      >
+        onClick={() => 
+          setCount(
+            (currentValue) => currentValue + Math.floor(Math.random()*10))}>
         Sumar 5
       </button>
     </main>
