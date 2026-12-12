@@ -1,42 +1,54 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it } from 'vitest'
 import App from './App'
 
 describe('App', () => {
-  it('renders the initial value and an accessible add button', () => {
-    render(<App />)
-
-    expect(screen.getByText('100')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Sumar 5' })).toBeEnabled()
+  beforeEach(() => {
+    localStorage.clear()
   })
 
-  it('adds 5 to the current value on every click', async () => {
+  it('starts a new game with an empty board and zero scores', () => {
+    render(<App />)
+
+    expect(screen.getByText("Player X's turn")).toBeInTheDocument()
+    expect(screen.getAllByRole('gridcell')).toHaveLength(9)
+    expect(screen.getAllByText('0')).toHaveLength(3)
+  })
+
+  it('alternates turns and records a winner', async () => {
     const user = userEvent.setup()
     render(<App />)
 
-    const button = screen.getByRole('button', { name: 'Sumar 5' })
+    for (const square of [1, 4, 2, 5, 3]) {
+      await user.click(screen.getByRole('gridcell', { name: `Square ${square}: empty` }))
+    }
 
-    await user.click(button)
-    expect(screen.getByText('105')).toBeInTheDocument()
-
-    await user.click(button)
-    expect(screen.getByText('110')).toBeInTheDocument()
-
-    await user.click(button)
-    expect(screen.getByText('115')).toBeInTheDocument()
+    expect(screen.getByText('Player X wins!')).toBeInTheDocument()
+    expect(within(screen.getByLabelText('Scoreboard')).getAllByText('1')).toHaveLength(1)
+    expect(screen.getByRole('button', { name: 'Play again' })).toBeEnabled()
   })
 
-  it('keeps the displayed value synchronized with the button action', async () => {
+  it('records a draw and starts a fresh round', async () => {
     const user = userEvent.setup()
     render(<App />)
 
-    const value = screen.getByText('100')
-    const button = screen.getByRole('button', { name: 'Sumar 5' })
+    for (const square of [1, 2, 3, 5, 4, 6, 8, 7, 9]) {
+      await user.click(screen.getByRole('gridcell', { name: `Square ${square}: empty` }))
+    }
 
-    await user.click(button)
+    expect(screen.getByText("It's a draw!")).toBeInTheDocument()
+    expect(within(screen.getByLabelText('Scoreboard')).getAllByText('1')).toHaveLength(1)
 
-    expect(value).toHaveTextContent('105')
-    expect(screen.queryByText('100')).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Play again' }))
+    expect(screen.getByText("Player X's turn")).toBeInTheDocument()
+  })
+
+  it('resets both player scores and draws', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    await user.click(screen.getByRole('button', { name: 'Reset scores' }))
+    expect(screen.getAllByText('0')).toHaveLength(3)
   })
 })
