@@ -9,6 +9,7 @@ describe('App', () => {
 
     expect(screen.getByText('100')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Sumar 5' })).toBeEnabled()
+    expect(screen.getByRole('button', { name: 'Sumar 5' })).toHaveAttribute('type', 'button')
   })
 
   it('adds 5 to the current value on every click', async () => {
@@ -38,5 +39,17 @@ describe('App', () => {
 
     expect(value).toHaveTextContent('105')
     expect(screen.queryByText('100')).not.toBeInTheDocument()
+  })
+
+  it('handles repeated clicks through the functional state update', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    const button = screen.getByRole('button', { name: 'Sumar 5' })
+
+    await user.dblClick(button)
+    await user.click(button)
+
+    expect(screen.getByText('115')).toBeInTheDocument()
   })
 })
